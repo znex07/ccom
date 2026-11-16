@@ -40,6 +40,7 @@ class GenerateRequest(BaseModel):
     target_type: str = "cover" # "cover", "panel"
     story: Optional[str] = "PASIG"
     issue_num: Optional[int] = 16
+    reference_image: Optional[str] = None
 
 class FeedbackItem(BaseModel):
     target: str # e.g. "cover", "pasig_page_1"
@@ -101,8 +102,13 @@ def generate_asset(req: GenerateRequest):
     try:
         if req.target_type == "cover":
             raw_target = ISSUES_DIR / "cover" / "api_generated_art.jpg"
-            # Generate or use base artwork
-            generate_comic_page(prompt=req.prompt, output_path=str(raw_target), mode=req.mode)
+            generate_comic_page(
+                prompt=req.prompt,
+                output_path=str(raw_target),
+                mode=req.mode,
+                reference_image=req.reference_image,
+                target_type="cover",
+            )
             
             # Compose final cover with trade dress
             final_target = ISSUES_DIR / "cover" / "issue_16_final_cover.jpg"
@@ -119,7 +125,13 @@ def generate_asset(req: GenerateRequest):
             }
         else:
             panel_target = ISSUES_DIR / "panels" / "generated_panel.png"
-            generate_comic_page(prompt=req.prompt, output_path=str(panel_target), mode=req.mode)
+            generate_comic_page(
+                prompt=req.prompt,
+                output_path=str(panel_target),
+                mode=req.mode,
+                reference_image=req.reference_image,
+                target_type="panel",
+            )
             return {
                 "success": True,
                 "asset_url": "/issues_files/issue_16/panels/generated_panel.png",

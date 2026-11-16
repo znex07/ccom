@@ -209,8 +209,17 @@
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Generation Engine</label>
               <select id="genMode" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500">
                 <option value="auto">Auto (Gemini Cloud first, Local Backup if key absent)</option>
-                <option value="gemini">Force Gemini Cloud (Imagen 3 / Multimodal)</option>
+                <option value="gemini">Force Gemini Cloud (Multimodal Reference-Guided)</option>
                 <option value="local">Force Local Prepress Compositor</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">PDF Style Reference (Face, Hair, Linework)</label>
+              <select id="genReference" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+                <option value="cover_front_crop.png">Issue #15 Cover (Mina & Dante — Exact Face/Hair/Emotion)</option>
+                <option value="sample_interior_2.png">Issue #15 Pasig Interior Action Page</option>
+                <option value="">Auto-select by Target Type</option>
               </select>
             </div>
 
@@ -360,6 +369,7 @@
       const targetType = document.getElementById('genTargetType').value;
       const story = document.getElementById('genStory').value;
       const mode = document.getElementById('genMode').value;
+      const referenceImage = document.getElementById('genReference').value || null;
       const prompt = document.getElementById('genPrompt').value || "Authentic Pasig cover Dante and Mina";
 
       btn.disabled = true;
@@ -369,7 +379,7 @@
         const res = await fetch('/api/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt, mode, target_type: targetType, story })
+          body: JSON.stringify({ prompt, mode, target_type: targetType, story, reference_image: referenceImage })
         });
         const data = await res.json();
         if (data.success) {

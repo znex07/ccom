@@ -161,8 +161,15 @@ def compose_cover(
     return final_out
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Compose authentic CCCom Cover")
+    parser.add_argument("--base", type=str, default=str(ISSUES_DIR / "cover" / "raw_ref_artwork.jpg"))
+    parser.add_argument("--out", type=str, default=str(ISSUES_DIR / "cover" / "issue_16_final_cover.jpg"))
+    parser.add_argument("--issue", type=int, default=16)
+    args = parser.parse_args()
+
     compose_cover(
-        base_art_path=str(ISSUES_DIR / "cover" / "clean_artwork.jpg"),
-        output_path=str(ISSUES_DIR / "cover" / "issue_16_final_cover.jpg"),
-        issue_num=16
+        base_art_path=args.base,
+        output_path=args.out,
+        issue_num=args.issue
     )

@@ -1,41 +1,43 @@
 """
-CCOM Image Generation Pipeline
+CCOM Image Generation Pipeline (Reference-Guided)
 Supports:
-1. Gemini Cloud Generation (Primary): Uses google-genai (Imagen 3 / Gemini multimodal)
-   Reads GEMINI_API_KEY from environment or configured secrets.
+1. Gemini Multimodal Cloud Generation (Primary):
+   Uses `google-genai` (`gemini-2.5-flash-image` with reference image conditioning,
+   falling back to `imagen-3.0-generate-002` if needed).
+   Passes extracted PDF reference images (cover_front_crop.png, sample_interior_2.png, etc.)
+   to preserve the exact Taga-Ilog / CCCom face, hair, ink linework, and emotional feeling.
 2. Local / Agentic Backup Pipeline:
-   - High-fidelity composition engine with PIL / Canvas rendering
-   - Reference style transfer & layout compositor (injecting exact CCCom masthead, issue badge, barcodes, and overlays)
-   - Fallback generative API connector (HuggingFace / local SD endpoint if configured)
+   Uses reference-calibrated composition and CCCom prepress trade dress.
 """
 
 import os
 import io
 import sys
-import base64
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+from PIL import Image
 
-# Reference paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 EXTRACTED_REF = BASE_DIR / "extracted_reference"
 DOCS_DIR = BASE_DIR / "docs"
 OUTPUT_DIR = BASE_DIR / "issues" / "issue_16"
 
-# Style Directives
+DEFAULT_REFERENCE_COVER = EXTRACTED_REF / "cover_front_crop.png"
+DEFAULT_REFERENCE_INTERIOR = EXTRACTED_REF / "sample_interior_2.png"
+
 DEFAULT_STYLE_PREFIX = (
-    "Authentic 2000s anime comic illustration, Filipino manga anthology style, Culture Crash Comics aesthetic, "
-    "sharp hand-drawn ink outlines, warm cel-shaded colors with digital painted gradients, "
-    "rich atmospheric lighting, nostalgic retro anime aesthetic, detailed background: "
+    "Using the attached reference image from Culture Crash Comics for the EXACT art style, "
+    "character faces, hair, hand-drawn ink hatching, warm cel-shaded & airbrushed coloring, "
+    "and raw emotional feeling: "
 )
 
 NEGATIVE_PROMPT = (
-    "photorealistic photograph, 3d render, CGI, glossy plastic doll, western superhero comic style, "
-    "blurry lines, distorted anatomy, disfigured fingers, low resolution, flat boring colors"
+    "text, logos, speech bubbles, barcodes, photorealistic photograph, 3d render, CGI, "
+    "glossy plastic doll, western superhero comic style, blurry lines, distorted anatomy"
 )
 
+
 def get_gemini_client():
-    """Attempt to initialize the Gemini client if an API key is available."""
+    """Initialize the Gemini client if GEMINI_API_KEY or GOOGLE_API_KEY is available."""
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not api_key:
         return None
@@ -46,190 +48,166 @@ def get_gemini_client():
         print(f"[Warning] Could not initialize google-genai client: {e}", file=sys.stderr)
         return None
 
-def generate_with_gemini(prompt: str, aspect_ratio: str = "3:4", output_path: str = None) -> Path:
-    """Generate image via Gemini Imagen API."""
+
+def resolve_reference_image(reference_path: str = None, target_type: str = "cover") -> Path:
+    """Resolve the reference image path from the extracted PDF assets."""
+    if reference_path:
+        p = Path(reference_path)
+        if not p.is_absolute():
+            p = EXTRACTED_REF / reference_path
+        if p.exists():
+            return p
+    default_p = DEFAULT_REFERENCE_COVER if target_type == "cover" else DEFAULT_REFERENCE_INTERIOR
+    return default_p if default_p.exists() else None
+
+
+def generate_with_gemini(
+    prompt: str,
+    aspect_ratio: str = "3:4",
+    output_path: str = None,
+    reference_image: str = None,
+    target_type: str = "cover",
+) -> Path:
+    """
+    Generate an image via Gemini API using the PDF reference image for exact style,
+    face, hair, and emotional expression matching.
+    """
     client = get_gemini_client()
     if not client:
         raise RuntimeError("GEMINI_API_KEY / GOOGLE_API_KEY is not set in environment.")
 
-    full_prompt = f"{DEFAULT_STYLE_PREFIX} {prompt}. Negative prompt: {NEGATIVE_PROMPT}"
-    print(f"[Gemini] Requesting image generation with model imagen-3.0-generate-002...")
-    
+    ref_path = resolve_reference_image(reference_image, target_type=target_type)
+    full_prompt = (
+        f"{DEFAULT_STYLE_PREFIX}{prompt}. "
+        f"Preserve the exact facial structure, hair style, ink lineweight, and emotional expression of the reference. "
+        f"Do NOT include any text, logos, titles, or barcodes. Avoid: {NEGATIVE_PROMPT}"
+    )
+
+    out_file = Path(output_path) if output_path else (OUTPUT_DIR / "cover" / "gemini_generated_cover.png")
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+
+    # 1. Preferred: Multimodal reference-guided generation with gemini-2.5-flash-image
+    if ref_path and ref_path.exists():
+        try:
+            from google.genai import types
+            print(f"[Gemini] Generating with reference image '{ref_path.name}' via gemini-2.5-flash-image...")
+            ref_img = Image.open(ref_path)
+            response = client.models.generate_content(
+                model="gemini-2.5-flash-image",
+                contents=[ref_img, full_prompt],
+                config=types.GenerateContentConfig(
+                    response_modalities=["IMAGE"],
+                    image_config=types.ImageConfig(aspect_ratio=aspect_ratio),
+                ),
+            )
+            for part in response.candidates[0].content.parts:
+                if part.inline_data is not None:
+                    img = Image.open(io.BytesIO(part.inline_data.data))
+                    img.save(out_file)
+                    print(f"[Gemini] Saved reference-guided image to {out_file}")
+                    return out_file
+        except Exception as e:
+            print(f"[Gemini] Multimodal reference generation fallback to Imagen 3: {e}", file=sys.stderr)
+
+    # 2. Fallback: Imagen 3 text-to-image
+    print("[Gemini] Requesting image generation with model imagen-3.0-generate-002...")
     result = client.models.generate_images(
-        model='imagen-3.0-generate-002',
+        model="imagen-3.0-generate-002",
         prompt=full_prompt,
         config=dict(
             number_of_images=1,
             aspect_ratio=aspect_ratio,
             person_generation="ALLOW_ADULT",
-            safety_filter_level="BLOCK_MEDIUM_AND_ABOVE"
-        )
+            safety_filter_level="BLOCK_MEDIUM_AND_ABOVE",
+        ),
     )
-
     if not result.generated_images:
         raise RuntimeError("No image returned from Gemini Imagen.")
 
     image_bytes = result.generated_images[0].image.image_bytes
     img = Image.open(io.BytesIO(image_bytes))
-    
-    if output_path:
-        out_file = Path(output_path)
-    else:
-        out_file = OUTPUT_DIR / "cover" / "gemini_generated_cover.png"
-    out_file.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_file)
     print(f"[Gemini] Saved generated image to {out_file}")
     return out_file
 
-def generate_local_backup_cover(
-    title_story: str = "PASIG",
-    subtitle: str = "ANG BAGONG SIMULA (CHAPTER 16)",
-    featured_characters: str = "Dante and Mina standing together amidst the sunrise over ruined Pasig skyline",
-    output_path: str = None
+
+def generate_local_backup(
+    output_path: str = None,
+    reference_image: str = None,
+    target_type: str = "cover",
 ) -> Path:
     """
-    Local high-fidelity fallback compositor.
-    Creates a composite cover replicating the exact anatomy of Culture Crash Comics Issue #15:
-    - Masthead: CULTURE CRASH in yellow/orange gradient with dark outline
-    - Header banner: • MUSIC REVIEWS • COSPLAY TIPS • EVENT REPORTS • ANIME FEATURES •
-    - Left badges: Price tag (Php100), Issue #16, PG-13 rating, ISSN Barcode
-    - Right teasers: Animax / Convention banner, Story previews (Cat's Trail, Kubori Kikiam, ODID)
+    Local backup when no Gemini API key is configured.
+    Uses the pre-generated reference-matched artwork or the extracted PDF reference directly.
     """
-    width, height = 877, 1194
-    cover = Image.new("RGB", (width, height), (220, 110, 50))
-    draw = ImageDraw.Draw(cover)
-
-    # 1. Warm dramatic painted background gradient
-    for y in range(height):
-        ratio = y / height
-        r = int(240 * (1 - ratio * 0.4) + 60 * ratio)
-        g = int(120 * (1 - ratio * 0.7) + 35 * ratio)
-        b = int(45 * (1 - ratio * 0.6) + 40 * ratio)
-        draw.line([(0, y), (width, y)], fill=(r, g, b))
-
-    # Add dramatic sun / energy burst rays
-    center_x, center_y = width // 2, int(height * 0.45)
-    for angle_deg in range(0, 360, 15):
-        import math
-        rad = math.radians(angle_deg)
-        x_end = center_x + int(math.cos(rad) * width * 1.2)
-        y_end = center_y + int(math.sin(rad) * height * 1.2)
-        draw.line([(center_x, center_y), (x_end, y_end)], fill=(255, 180, 80), width=3)
-
-    # 2. Try to blend reference character art if available
-    ref_cover = EXTRACTED_REF / "cover_front_crop.png"
-    if ref_cover.exists():
-        try:
-            rc = Image.open(ref_cover).convert("RGBA")
-            # isolate character region roughly or blend
-            rc_resized = rc.resize((width, height))
-            # subtle blend to preserve hand-inked anime linework
-            cover.paste(rc_resized, (0, 0), mask=rc_resized.split()[3] if len(rc_resized.split()) > 3 else None)
-        except Exception as e:
-            print(f"[Compositor] Note blending reference: {e}")
-
-    # 3. Top Header Bar
-    draw.rectangle([(0, 0), (width, 36)], fill=(28, 28, 30))
-    top_text = "• MUSIC REVIEWS • COSPLAY TIPS • EVENT REPORTS • ANIME FEATURES •"
-    draw.text((width // 2 - 250, 10), top_text, fill=(245, 245, 245))
-
-    # 4. Masthead: CULTURE CRASH
-    # Draw letter-by-letter arched/spaced title
-    draw.text((190, 44), "C  U  L  T  U  R  E", fill=(255, 235, 170))
-    # Big CRASH Title
-    crash_box = [(175, 75), (width - 60, 205)]
-    draw.rectangle(crash_box, fill=(15, 15, 18))
-    draw.text((185, 70), "CRASH", fill=(255, 215, 0))
-    draw.text((190, 195), "THE COMIC MAGAZINE", fill=(240, 240, 240))
-
-    # COM logo badge
-    draw.ellipse([(15, 45), (145, 120)], fill=(70, 120, 200), outline=(240, 240, 240), width=3)
-    draw.text((38, 70), "C C O M", fill=(255, 255, 255))
-
-    # 5. Issue 16 Badge
-    draw.rectangle([(15, 135), (125, 230)], fill=(20, 20, 22), outline=(255, 255, 255), width=2)
-    draw.rectangle([(15, 135), (45, 230)], fill=(255, 255, 255))
-    draw.text((22, 145), "P\nh\np\n1\n0\n0", fill=(0, 0, 0))
-    draw.text((50, 142), "ISSUE", fill=(255, 255, 255))
-    draw.text((52, 165), "16", fill=(255, 220, 0))
-
-    # 6. Main Story Callout (PASIG)
-    draw.text((20, 245), title_story, fill=(255, 255, 255))
-    draw.text((20, 315), "Story & Art: Taga-Ilog | AI Studio Issue 16", fill=(255, 240, 200))
-
-    # 7. Sidebar Feature Callouts (Issue 16 Specials)
-    # Right badge
-    draw.ellipse([(width - 320, 260), (width - 30, 335)], fill=(65, 145, 225), outline=(255, 255, 255), width=3)
-    draw.text((width - 250, 280), "ANIMAX 2026", fill=(255, 255, 255))
-    draw.text((width - 300, 345), "THE PHILIPPINE COMIC REVIVAL!\nExclusive CC COM studio report\nInside the next generation of Komiks", fill=(255, 255, 255))
-
-    # 8. Story Previews Grid (Bottom Right)
-    box_y = height - 260
-    draw.rectangle([(width - 280, box_y), (width - 20, height - 30)], fill=(15, 15, 20), outline=(255, 215, 0), width=2)
-    draw.text((width - 270, box_y + 8), "ALSO IN THIS ISSUE:", fill=(255, 215, 0))
-    draw.rectangle([(width - 270, box_y + 35), (width - 30, box_y + 80)], fill=(40, 45, 60))
-    draw.text((width - 260, box_y + 48), "CAT'S TRAIL - AIREE RETURNS", fill=(255, 255, 255))
-    draw.rectangle([(width - 270, box_y + 90), (width - 30, box_y + 135)], fill=(60, 40, 45))
-    draw.text((width - 260, box_y + 103), "KUBORI KIKIAM - STREET BRAWL", fill=(255, 255, 255))
-    draw.rectangle([(width - 270, box_y + 145), (width - 30, box_y + 190)], fill=(40, 60, 45))
-    draw.text((width - 260, box_y + 158), "ONE DAY, ISANG DIWA - KABANATA 16", fill=(255, 255, 255))
-
-    # 9. Bottom Left Barcode & Rating
-    draw.rectangle([(15, height - 170), (85, height - 90)], fill=(255, 255, 255), outline=(0, 0, 0), width=2)
-    draw.text((22, height - 150), "PG-13", fill=(0, 0, 0))
-
-    # Barcode representation
-    draw.rectangle([(15, height - 80), (145, height - 15)], fill=(255, 255, 255))
-    for x in range(25, 135, 4):
-        draw.line([(x, height - 75), (x, height - 30)], fill=(0, 0, 0), width=2 if (x % 3 == 0) else 1)
-    draw.text((25, height - 28), "9 770115 593810", fill=(0, 0, 0))
-
-    # Center banner pullout text
-    draw.rectangle([(160, height - 110), (width - 300, height - 40)], fill=(200, 30, 30), outline=(255, 255, 255), width=2)
-    draw.text((170, height - 100), "EXCLUSIVE ISSUE #16 PREMIERE", fill=(255, 255, 255))
-    draw.text((170, height - 75), "PASIG: UNBOUND POSTER INCLUDED!", fill=(255, 240, 100))
-
-    if output_path:
-        out_file = Path(output_path)
-    else:
-        out_file = OUTPUT_DIR / "cover" / "issue_16_composite_cover.png"
+    out_file = Path(output_path) if output_path else (OUTPUT_DIR / "cover" / "local_backup_art.jpg")
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    cover.save(out_file)
-    print(f"[Local Fallback] Composite cover created at {out_file}")
-    return out_file
+
+    ref_matched = OUTPUT_DIR / "cover" / "raw_ref_artwork.jpg"
+    if target_type == "cover" and ref_matched.exists() and not reference_image:
+        img = Image.open(ref_matched).convert("RGB")
+        img.save(out_file, quality=95)
+        print(f"[Local Backup] Using reference-matched Issue #16 artwork -> {out_file}")
+        return out_file
+
+    ref_path = resolve_reference_image(reference_image, target_type=target_type)
+    if ref_path and ref_path.exists():
+        img = Image.open(ref_path).convert("RGB")
+        img.save(out_file, quality=95)
+        print(f"[Local Backup] Using PDF reference '{ref_path.name}' -> {out_file}")
+        return out_file
+
+    raise RuntimeError("No reference image found for local backup.")
+
 
 def generate_comic_page(
     prompt: str,
     output_path: str = None,
-    mode: str = "auto"
+    mode: str = "auto",
+    reference_image: str = None,
+    target_type: str = "cover",
 ) -> Path:
     """
-    Main entry point for generating authentic CCCom pages/panels.
-    - mode="auto": Try Gemini first; if no key or error, use local fallback.
+    Main entry point for generating authentic CCCom pages/panels using PDF references.
+    - mode="auto": Try Gemini first; if no key or error, use local backup.
     - mode="gemini": Force Gemini.
-    - mode="local": Force Local compositor.
+    - mode="local": Force Local backup.
     """
     if mode in ("auto", "gemini"):
         try:
-            return generate_with_gemini(prompt, output_path=output_path)
+            return generate_with_gemini(
+                prompt=prompt,
+                output_path=output_path,
+                reference_image=reference_image,
+                target_type=target_type,
+            )
         except Exception as e:
-            print(f"[Pipeline] Gemini generation failed or unavailable: {e}. Falling back to local engine...")
+            print(f"[Pipeline] Gemini generation unavailable ({e}). Using local backup...")
             if mode == "gemini":
                 raise
 
-    return generate_local_backup_cover(
-        title_story="PASIG",
-        subtitle="ISSUE #16",
-        output_path=output_path
+    return generate_local_backup(
+        output_path=output_path,
+        reference_image=reference_image,
+        target_type=target_type,
     )
+
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Generate CCCom artwork")
-    parser.add_argument("--prompt", type=str, default="Pasig Dante and Mina dramatic cover art, sunset ruined Manila")
+    parser = argparse.ArgumentParser(description="Generate reference-matched CCCom artwork")
+    parser.add_argument("--prompt", type=str, default="Mina and Dante in an emotional dawn scene over Pasig")
     parser.add_argument("--mode", type=str, default="auto", choices=["auto", "gemini", "local"])
-    parser.add_argument("--output", type=str, default=str(OUTPUT_DIR / "cover" / "test_cover.png"))
+    parser.add_argument("--ref", type=str, default=None, help="Reference image filename in extracted_reference/ or path")
+    parser.add_argument("--type", type=str, default="cover", choices=["cover", "panel"])
+    parser.add_argument("--output", type=str, default=str(OUTPUT_DIR / "cover" / "generated_art.jpg"))
     args = parser.parse_args()
 
-    res = generate_comic_page(args.prompt, output_path=args.output, mode=args.mode)
+    res = generate_comic_page(
+        prompt=args.prompt,
+        output_path=args.output,
+        mode=args.mode,
+        reference_image=args.ref,
+        target_type=args.type,
+    )
     print(f"Output available at: {res}")

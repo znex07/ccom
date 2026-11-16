@@ -175,3 +175,24 @@ The human user maintains absolute publisher authority:
 1. **Gatekeeper Approvals:** Cover art, script outlines, and final page layouts require human sign-off.
 2. **Editorial Overrides:** Any agent output can be revised, rolled back, or rejected through the studio dashboard review flow.
 3. **Publication Authority:** No issue is stamped "FINAL" or exported without explicit human confirmation.
+
+---
+
+## 8. Running Locally & Automation
+
+### Local Web Server
+Start the FastAPI backend (which serves both the Studio UI at `/` and the Issue #15/#16 Landing Page at `/landing/`):
+
+```bash
+python3 -m uvicorn studio_app.main:app --host 0.0.0.0 --port 8000
+```
+
+- **Studio Dashboard:** `http://localhost:8000/`
+- **Issue #15/#16 Landing Page:** `http://localhost:8000/landing/` (`landing/index.html`, `landing/styles.css`, `landing/app.js`)
+- **API Status:** `http://localhost:8000/api/studio/status`
+
+### Scheduled CI Check
+- **Workflow:** `.github/workflows/scheduled-check.yml`
+- **Schedule:** Daily at `00:00 UTC` (plus manual `workflow_dispatch`)
+- **Task:** Runs `python -m compileall -q generator studio_app` to verify Python syntax across `generator/` and `studio_app/`.
+

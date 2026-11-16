@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culture Crash Comics — Issue #15 Archive &amp; Issue #16 Revival</title>
+  <meta name="description" content="Explore Culture Crash Comics from the Issue #15 archival baseline to the Issue #16 revival featuring Pasig, Cat's Trail, One Day Isang Diwa, and Kubori Kikiam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="nav-brand">
+        <span class="brand-mark">COM</span>
+        <span>Culture Crash</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#series" id="nav-series">Anthology</a>
+        <a href="#roadmap" id="nav-roadmap">Issue #16 Roadmap</a>
+      </nav>
+      <a href="#series" class="btn btn-primary" id="nav-cta">Explore Issue #16</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" id="hero-eyebrow">Revival Edition · AI-Assisted Studio</p>
+          <h1 id="hero-title">Culture Crash Comics Issue #16</h1>
+          <p class="hero-lead" id="hero-lead">
+            Continuing the legacy of Philippine comic storytelling from Issue #15—bringing back Pasig, Cat's Trail, One Day Isang Diwa, and Kubori Kikiam.
+          </p>
+          <div class="hero-actions">
+            <a href="#series" class="btn btn-primary" id="hero-explore-btn">Browse Anthology</a>
+            <a href="#roadmap" class="btn btn-ghost" id="hero-roadmap-btn">View Production Pipeline</a>
+          </div>
+
+          <div class="issue-switcher">
+            <div class="switcher-tabs" role="tablist" aria-label="Select issue edition">
+              <button type="button" class="switcher-tab active" id="tab-issue-16" data-issue="16">Issue #16 Preview</button>
+              <button type="button" class="switcher-tab" id="tab-issue-15" data-issue="15">Issue #15 Archive</button>
+            </div>
+            <div class="issue-meta-grid">
+              <div class="meta-item">
+                <span>Format</span>
+                <strong id="meta-pages">48 Pages (Planned)</strong>
+              </div>
+              <div class="meta-item">
+                <span>Cover Price</span>
+                <strong id="meta-price">Php 100</strong>
+              </div>
+              <div class="meta-item">
+                <span>Status</span>
+                <strong id="meta-status">Cover Proof Ready</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="cover-frame">
+          <img
+            id="cover-artwork"
+            src="../issues/issue_16/cover/issue_16_final_cover.jpg"
+            alt="Culture Crash Comics Issue #16 cover proof"
+          />
+          <figcaption class="cover-caption">
+            <span>ISSUE 16 · PG13</span>
+            <span>CCCOM STUDIO PROOF</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="series">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Anthology Lineup</p>
+            <h2>Four Worlds, One Magazine</h2>
+          </div>
+          <p>Select a series to inspect its creators, color palette, Issue #15 cliffhanger, and Issue #16 direction.</p>
+        </div>
+
+        <div class="series-layout">
+          <div class="series-list" role="tablist" aria-label="Anthology series">
+            <button type="button" class="series-btn active" id="btn-series-pasig" data-series="pasig">
+              <span class="series-btn-title">Pasig</span>
+              <span class="series-btn-tag">CYBERPUNK</span>
+            </button>
+            <button type="button" class="series-btn" id="btn-series-cats" data-series="cats">
+              <span class="series-btn-title">Cat's Trail</span>
+              <span class="series-btn-tag">STEAMPUNK</span>
+            </button>
+            <button type="button" class="series-btn" id="btn-series-odid" data-series="odid">
+              <span class="series-btn-title">One Day, Isang Diwa</span>
+              <span class="series-btn-tag">FOLKLORE</span>
+            </button>
+            <button type="button" class="series-btn" id="btn-series-kikiam" data-series="kikiam">
+              <span class="series-btn-title">Kubori Kikiam</span>
+              <span class="series-btn-tag">4-KOMA</span>
+            </button>
+          </div>
+
+          <article class="series-detail" aria-live="polite">
+            <div class="series-detail-top">
+              <div>
+                <h3 id="series-title">Pasig</h3>
+                <div class="series-creators" id="series-creators">Melvin Calingo (Taga-Ilog) · Flats: Jon Zamar</div>
+              </div>
+              <div class="palette-swatches" id="series-swatches" aria-label="Series color palette"></div>
+            </div>
+            <p id="series-premise"></p>
+            <div class="series-columns">
+              <div class="series-box">
+                <h4>Issue #15 Canon</h4>
+                <p id="series-i15"></p>
+              </div>
+              <div class="series-box">
+                <h4>Issue #16 Arc</h4>
+                <p id="series-i16"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Production Pipeline</p>
+            <h2>From Issue #15 to Issue #16</h2>
+          </div>
+          <p>Each phase follows a human-in-the-loop editorial gate before moving to interior production.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="phase-card active" id="phase-1">
+            <div class="phase-num">PHASE 01</div>
+            <h3>Canon Digitization</h3>
+            <p>Inspect Issue #15's 42-page structure, lore, and character continuity.</p>
+            <div class="phase-status">Status: Active</div>
+          </article>
+          <article class="phase-card" id="phase-2">
+            <div class="phase-num">PHASE 02</div>
+            <h3>Cover Verification</h3>
+            <p>Formulate Issue #16 cover concepts, masthead layout, and executive review.</p>
+            <div class="phase-status">Status: Proof Generated</div>
+          </article>
+          <article class="phase-card" id="phase-3">
+            <div class="phase-num">PHASE 03</div>
+            <h3>Scripting &amp; Panels</h3>
+            <p>Draft chapter scripts, storyboards, cel-shaded artwork, and SFX lettering.</p>
+            <div class="phase-status">Status: Queued</div>
+          </article>
+          <article class="phase-card" id="phase-4">
+            <div class="phase-num">PHASE 04</div>
+            <h3>Prepress &amp; Issue #16</h3>
+            <p>Compile interior spreads, editorial columns, and final print/web edition.</p>
+            <div class="phase-status">Status: Planned</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Culture Crash Comics Studio · Archival Tribute &amp; Issue #16 Revival</span>
+      <span class="issn">ISSN 9 770115 593803 · PG13</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

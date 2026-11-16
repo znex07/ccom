@@ -29,10 +29,16 @@ FEEDBACK_FILE = BASE_DIR / "docs" / "editorial_feedback.json"
 
 app = FastAPI(title="CCOM AI Comic Studio", version="1.0.0")
 
+# Ensure required static directories exist
+EXTRACTED_REF.mkdir(parents=True, exist_ok=True)
+(BASE_DIR / "issues").mkdir(parents=True, exist_ok=True)
+
 # Static mounting
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "studio_app" / "static")), name="static")
 app.mount("/reference_files", StaticFiles(directory=str(EXTRACTED_REF)), name="ref_files")
 app.mount("/issues_files", StaticFiles(directory=str(BASE_DIR / "issues")), name="issue_files")
+app.mount("/issues", StaticFiles(directory=str(BASE_DIR / "issues")), name="issues")
+app.mount("/landing", StaticFiles(directory=str(BASE_DIR / "landing"), html=True), name="landing")
 
 class GenerateRequest(BaseModel):
     prompt: str

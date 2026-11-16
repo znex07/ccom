@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCOM: Culture Crash Comics AI Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;800&display=swap');
+    .komiks-font { font-family: 'Bangers', cursive, sans-serif; letter-spacing: 0.05em; }
+    .scan-card:hover { transform: translateY(-2px); transition: all 0.2s ease; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <!-- Header -->
+  <header class="bg-slate-900 border-b border-amber-500/30 px-6 py-4 flex items-center justify-between shadow-lg sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white shadow-md border-2 border-amber-400">
+        <i class="fa-solid fa-bolt"></i>
+      </div>
+      <div>
+        <h1 class="text-2xl komiks-font text-amber-400 tracking-wider flex items-center gap-2">
+          CULTURE CRASH COMICS <span class="text-xs bg-red-600 text-white px-2 py-0.5 rounded font-sans tracking-normal">AI STUDIO</span>
+        </h1>
+        <p class="text-xs text-slate-400">Issue #15 Canon Archive & Issue #16 Multi-Agent Workspace</p>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-4 text-xs">
+      <div id="geminiStatus" class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-slate-300">Gemini Cloud Mode</span>
+      </div>
+      <button onclick="switchTab('review')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-1.5 rounded-md font-bold transition flex items-center gap-1.5 shadow">
+        <i class="fa-solid fa-eye"></i> Publisher Review
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-slate-900/60 border-b border-slate-800 px-6 flex gap-6 text-sm">
+    <button onclick="switchTab('issue16')" id="tab-issue16" class="tab-btn py-3 border-b-2 border-amber-400 text-amber-400 font-semibold flex items-center gap-2">
+      <i class="fa-solid fa-book-open"></i> Issue #16 Production
+    </button>
+    <button onclick="switchTab('reference')" id="tab-reference" class="tab-btn py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+      <i class="fa-solid fa-images"></i> Issue #15 Reference Archive
+    </button>
+    <button onclick="switchTab('generator')" id="tab-generator" class="tab-btn py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+      <i class="fa-solid fa-wand-magic-sparkles"></i> AI Comic Generator
+    </button>
+    <button onclick="switchTab('review')" id="tab-review" class="tab-btn py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+      <i class="fa-solid fa-clipboard-check"></i> Editorial Feedback & Sign-off
+    </button>
+  </nav>
+
+  <!-- Main Content Areas -->
+  <main class="flex-1 p-6 max-w-7xl mx-auto w-full">
+
+    <!-- Tab 1: Issue 16 Production Overview -->
+    <section id="view-issue16" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Live Cover View -->
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl flex flex-col items-center">
+          <div class="w-full flex justify-between items-center mb-4">
+            <span class="text-xs uppercase font-bold tracking-wider text-amber-400 bg-amber-950/60 border border-amber-800/60 px-2.5 py-1 rounded">
+              Current Benchmark Asset
+            </span>
+            <span class="text-xs text-slate-400 font-mono">CCCom #16 Final Cover</span>
+          </div>
+          <div class="relative group rounded-lg overflow-hidden border-2 border-slate-700 shadow-2xl bg-slate-950 max-w-sm">
+            <img id="mainCoverImg" src="/issues_files/issue_16/cover/issue_16_final_cover.jpg" alt="Issue 16 Cover" class="w-full object-cover">
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-3">
+              <a href="/issues_files/issue_16/cover/issue_16_final_cover.jpg" target="_blank" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-2 rounded-lg font-bold text-xs flex items-center gap-1">
+                <i class="fa-solid fa-up-right-from-square"></i> Open High-Res
+              </a>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 text-center mt-4">
+            Generated using Gemini vision style calibration & authentic CCCom prepress trade dress.
+          </p>
+        </div>
+
+        <!-- Issue 16 Status & Story Pipeline -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-4">
+              <i class="fa-solid fa-list-check text-amber-400"></i> Issue #16 Lineup & Chapter Tracker
+            </h2>
+            <div class="space-y-4">
+              <div class="p-4 bg-slate-800/60 border border-slate-700/80 rounded-lg flex items-center justify-between">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-white">PASIG: Kabanata 16</span>
+                    <span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800 px-2 py-0.5 rounded font-mono">COVER FEATURE</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">Lead story: Dante & Mina Cruz face the aftermath of Chapter 15.</p>
+                </div>
+                <span class="text-xs bg-amber-500/20 text-amber-400 font-semibold px-2.5 py-1 rounded">Script Approved</span>
+              </div>
+
+              <div class="p-4 bg-slate-800/60 border border-slate-700/80 rounded-lg flex items-center justify-between">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-white">CAT'S TRAIL</span>
+                    <span class="text-[10px] bg-blue-950 text-blue-400 border border-blue-800 px-2 py-0.5 rounded font-mono">FANTASY</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">Airee Collette & Polaris in a sky-gondola heist over New Manila.</p>
+                </div>
+                <span class="text-xs bg-slate-700 text-slate-300 font-semibold px-2.5 py-1 rounded">Layout Draft</span>
+              </div>
+
+              <div class="p-4 bg-slate-800/60 border border-slate-700/80 rounded-lg flex items-center justify-between">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-white">ONE DAY, ISANG DIWA</span>
+                    <span class="text-[10px] bg-purple-950 text-purple-400 border border-purple-800 px-2 py-0.5 rounded font-mono">FOLKLORE</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">Campus supernatural comedy with diwata spirits.</p>
+                </div>
+                <span class="text-xs bg-slate-700 text-slate-300 font-semibold px-2.5 py-1 rounded">Writing</span>
+              </div>
+
+              <div class="p-4 bg-slate-800/60 border border-slate-700/80 rounded-lg flex items-center justify-between">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-white">KUBORI KIKIAM</span>
+                    <span class="text-[10px] bg-red-950 text-red-400 border border-red-800 px-2 py-0.5 rounded font-mono">SATIRE</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">Street snack brawl & parody of 2000s anime conventions.</p>
+                </div>
+                <span class="text-xs bg-emerald-500/20 text-emerald-400 font-semibold px-2.5 py-1 rounded">Complete</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Card -->
+          <div class="bg-gradient-to-r from-amber-950/40 to-slate-900 border border-amber-500/30 rounded-xl p-5 flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-amber-300">Run Generation Benchmark</h3>
+              <p class="text-xs text-slate-400 mt-1">Generate alternative variant covers or individual panels via Gemini.</p>
+            </div>
+            <button onclick="switchTab('generator')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2 rounded-lg font-bold text-xs flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-sparkles"></i> Open Generator
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Reference Archive -->
+    <section id="view-reference" class="hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-file-pdf text-red-400"></i> Issue #15 Reference Library & Scans
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">Extracted spreads from original PDF for visual style training and OCR continuity analysis.</p>
+          </div>
+          
+          <!-- Upload form -->
+          <div class="flex items-center gap-2">
+            <input type="file" id="pdfUploadInput" accept=".pdf" class="hidden" onchange="uploadPdf(this)">
+            <button onclick="document.getElementById('pdfUploadInput').click()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Another PDF
+            </button>
+          </div>
+        </div>
+
+        <div id="referenceGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: AI Comic Generator -->
+    <section id="view-generator" class="hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Comic Page & Cover Generation Studio
+        </h2>
+        <p class="text-xs text-slate-400 mb-6">
+          Generates authentic Culture Crash Comics artwork matching the 2000s anime/manga hand-inked and digital flat aesthetic.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Target Asset Type</label>
+              <select id="genTargetType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+                <option value="cover">Magazine Cover (Full Prepress Trade Dress)</option>
+                <option value="panel">Interior Comic Story Panel</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Lead Story / Segment</label>
+              <select id="genStory" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+                <option value="PASIG">PASIG (Cyberpunk Post-Apocalyptic)</option>
+                <option value="CAT'S TRAIL">CAT'S TRAIL (Steampunk Fantasy Adventure)</option>
+                <option value="ONE DAY, ISANG DIWA">ONE DAY, ISANG DIWA (Campus Folklore)</option>
+                <option value="KUBORI KIKIAM">KUBORI KIKIAM (Satirical 4-Koma)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Generation Engine</label>
+              <select id="genMode" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+                <option value="auto">Auto (Gemini Cloud first, Local Backup if key absent)</option>
+                <option value="gemini">Force Gemini Cloud (Imagen 3 / Multimodal)</option>
+                <option value="local">Force Local Prepress Compositor</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Creative Art Prompt</label>
+              <textarea id="genPrompt" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-amber-500 font-mono" placeholder="Dante and Mina standing heroically against ruined Pasig skyline..."></textarea>
+            </div>
+
+            <button onclick="triggerGeneration()" id="btnGenerate" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-lg flex items-center justify-center gap-2 shadow-lg transition">
+              <i class="fa-solid fa-bolt"></i> Generate Artwork
+            </button>
+          </div>
+
+          <div class="lg:col-span-6 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center min-h-[380px]">
+            <div id="genPreviewPlaceholder" class="text-center text-slate-500">
+              <i class="fa-regular fa-image text-4xl mb-2"></i>
+              <p class="text-xs">Generated output will appear here.</p>
+            </div>
+            <img id="genResultImg" class="hidden max-h-[480px] rounded-lg border border-slate-700 shadow-xl object-contain" alt="Generated Artwork">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Editorial Feedback & Sign-off -->
+    <section id="view-review" class="hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-clipboard-check text-emerald-400"></i> Editorial Review & Publisher Feedback
+        </h2>
+        <p class="text-xs text-slate-400 mb-6">Human publisher notes, revisions, and approval loop for writers and artists.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Submit feedback -->
+          <div class="lg:col-span-5 bg-slate-950 border border-slate-800 rounded-lg p-5 space-y-4">
+            <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider">Leave Feedback Note</h3>
+            
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Target Component</label>
+              <select id="fbTarget" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200">
+                <option value="Issue 16 Cover">Issue 16 Cover</option>
+                <option value="Pasig Chapter 16">Pasig Chapter 16 Script</option>
+                <option value="Cat's Trail Layout">Cat's Trail Layout</option>
+                <option value="ODID Dialogue">ODID Dialogue</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Reviewer Role</label>
+              <select id="fbAuthor" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200">
+                <option value="Human Publisher">Human Publisher</option>
+                <option value="Editor-in-Chief Agent">Editor-in-Chief Agent</option>
+                <option value="Continuity Lead">Continuity Lead</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Status</label>
+              <select id="fbStatus" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200">
+                <option value="Approved">Approved</option>
+                <option value="Changes Requested">Changes Requested</option>
+                <option value="Pending Review">Pending Review</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Notes / Instructions for Agents</label>
+              <textarea id="fbNotes" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-slate-200" placeholder="e.g. Ensure line art weights match Issue 15 closely..."></textarea>
+            </div>
+
+            <button onclick="submitFeedback()" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 font-bold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+            </button>
+          </div>
+
+          <!-- Feedback Timeline -->
+          <div class="lg:col-span-7 space-y-4">
+            <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Editorial Feedback History</h3>
+            <div id="feedbackList" class="space-y-3">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-950 border-t border-slate-900 py-4 text-center text-xs text-slate-500">
+    CCOM AI Studio • Honoring Culture Crash Comics • Built for Multi-Agent Collaboration
+  </footer>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => {
+        el.classList.remove('border-amber-400', 'text-amber-400');
+        el.classList.add('border-transparent', 'text-slate-400');
+      });
+
+      document.getElementById('view-' + tab).classList.remove('hidden');
+      const btn = document.getElementById('tab-' + tab);
+      if (btn) {
+        btn.classList.add('border-amber-400', 'text-amber-400');
+        btn.classList.remove('border-transparent', 'text-slate-400');
+      }
+
+      if (tab === 'reference') loadReferences();
+      if (tab === 'review') loadFeedback();
+    }
+
+    async function checkStatus() {
+      try {
+        const res = await fetch('/api/studio/status');
+        const data = await res.json();
+        const geminiIndicator = document.getElementById('geminiStatus');
+        if (data.has_gemini_api_key) {
+          geminiIndicator.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-slate-300">Gemini Cloud Mode Active</span>';
+        } else {
+          geminiIndicator.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="text-slate-300">Local Prepress & Fallback Mode</span>';
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadReferences() {
+      try {
+        const res = await fetch('/api/references');
+        const data = await res.json();
+        const grid = document.getElementById('referenceGrid');
+        grid.innerHTML = data.references.map(r => `
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 scan-card">
+            <a href="${r.url}" target="_blank">
+              <img src="${r.url}" class="w-full h-40 object-cover rounded mb-2 border border-slate-800">
+            </a>
+            <p class="text-[11px] font-mono truncate text-slate-300">${r.name}</p>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function triggerGeneration() {
+      const btn = document.getElementById('btnGenerate');
+      const targetType = document.getElementById('genTargetType').value;
+      const story = document.getElementById('genStory').value;
+      const mode = document.getElementById('genMode').value;
+      const prompt = document.getElementById('genPrompt').value || "Authentic Pasig cover Dante and Mina";
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating with AI...';
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, mode, target_type: targetType, story })
+        });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('genPreviewPlaceholder').classList.add('hidden');
+          const img = document.getElementById('genResultImg');
+          img.src = data.asset_url + '?t=' + Date.now();
+          img.classList.remove('hidden');
+          // update main cover if cover was generated
+          if (targetType === 'cover') {
+            document.getElementById('mainCoverImg').src = data.asset_url + '?t=' + Date.now();
+          }
+        }
+      } catch (e) {
+        alert("Generation error: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bolt"></i> Generate Artwork';
+      }
+    }
+
+    async function loadFeedback() {
+      try {
+        const res = await fetch('/api/feedback');
+        const data = await res.json();
+        const list = document.getElementById('feedbackList');
+        if (!data.feedback || data.feedback.length === 0) {
+          list.innerHTML = '<p class="text-xs text-slate-500">No feedback notes logged yet.</p>';
+          return;
+        }
+        list.innerHTML = data.feedback.map(item => `
+          <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-lg space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-400">${item.target}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${item.status === 'Approved' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-amber-950 text-amber-400 border border-amber-800'}">${item.status}</span>
+            </div>
+            <p class="text-xs text-slate-300">${item.notes}</p>
+            <p class="text-[10px] text-slate-500 mt-1">Logged by: ${item.author}</p>
+          </div>
+        `).reverse().join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function submitFeedback() {
+      const target = document.getElementById('fbTarget').value;
+      const author = document.getElementById('fbAuthor').value;
+      const status = document.getElementById('fbStatus').value;
+      const notes = document.getElementById('fbNotes').value;
+
+      if (!notes) return alert("Please enter notes.");
+
+      await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ target, author, status, notes })
+      });
+      document.getElementById('fbNotes').value = '';
+      loadFeedback();
+    }
+
+    async function uploadPdf(input) {
+      if (!input.files || input.files.length === 0) return;
+      const formData = new FormData();
+      formData.append('file', input.files[0]);
+
+      alert("Uploading and extracting PDF...");
+      await fetch('/api/upload_pdf', { method: 'POST', body: formData });
+      alert("Extraction complete!");
+      loadReferences();
+    }
+
+    // Init
+    checkStatus();
+  </script>
+</body>
+</html>

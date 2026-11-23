@@ -180,6 +180,23 @@ The human user maintains absolute publisher authority:
 
 ## 8. Running Locally & Automation
 
+### Running Every Time in GitHub Codespaces
+Each time you open or resume the Codespace, start the server from `/workspaces/ccom`:
+
+```bash
+python3 -m uvicorn studio_app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Then open the **Ports** tab in VS Code / Codespaces, forward port **8000**, and visit:
+- `/landing/` for the KuroKiiro Studio & Community Hub
+- `/` for the Studio Dashboard
+
+To run the social & auth test suite:
+
+```bash
+python3 -m unittest tests/test_social_features.py -v
+```
+
 ### Local Web Server
 Start the FastAPI backend (which serves both the Studio UI at `/` and the Issue #15/#16 Landing Page at `/landing/`):
 

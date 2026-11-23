@@ -3,167 +3,540 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Culture Crash Comics — Issue #15 Archive &amp; Issue #16 Revival</title>
-  <meta name="description" content="Explore Culture Crash Comics from the Issue #15 archival baseline to the Issue #16 revival featuring Pasig, Cat's Trail, One Day Isang Diwa, and Kubori Kikiam." />
+  <title>KuroKiiro Studio — Manga, Anime &amp; Vertical Webtoon Island</title>
+  <meta name="description" content="Independent manga, anime shorts, and vertical webtoons. Join the KuroKiiro Studio Club for $0.99 via Google Pay—zero coin math, early episodes, and behind-the-scenes sketchbooks." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script async src="https://pay.google.com/gp/p/js/pay.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
+  <div class="island-backdrop" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container header-inner">
+      <button type="button" class="hamburger-btn" id="btn-hamburger-menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="island-sidebar">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
       <a href="#top" class="brand" id="nav-brand">
-        <span class="brand-mark">COM</span>
-        <span>Culture Crash</span>
+        <span class="brand-kawaii" id="brand-kawaii-slot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">KuroKiiro</span>
+          <span class="brand-sub">WEBTOON &amp; ANIME ISLAND</span>
+        </span>
       </a>
+
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#series" id="nav-series">Anthology</a>
-        <a href="#roadmap" id="nav-roadmap">Issue #16 Roadmap</a>
+        <a href="#originals" class="nav-pill" id="nav-originals">
+          <span class="mc-slot" data-mc="book"></span>
+          <span>Originals</span>
+        </a>
+        <a href="#perks" class="nav-pill" id="nav-perks">
+          <span class="mc-slot" data-mc="sparkles"></span>
+          <span>Why $0.99?</span>
+        </a>
+        <a href="#reader" class="nav-pill" id="nav-reader">
+          <span class="mc-slot" data-mc="eye"></span>
+          <span>Reader Preview</span>
+        </a>
+        <a href="#join-club" class="nav-pill" id="nav-club">
+          <span class="mc-slot" data-mc="wallet"></span>
+          <span>Studio Club</span>
+        </a>
+        <a href="#community-hub" class="nav-pill" id="nav-hub">
+          <span class="mc-slot" data-mc="chat"></span>
+          <span>Community Hub</span>
+        </a>
       </nav>
-      <a href="#series" class="btn btn-primary" id="nav-cta">Explore Issue #16</a>
+
+      <div class="header-actions" id="header-auth-slot">
+        <button type="button" class="island-btn island-btn-ghost" id="btn-open-login">
+          <span class="mc-slot" data-mc="user"></span>
+          <span>Log In</span>
+        </button>
+        <button type="button" class="island-btn island-btn-secondary" id="btn-open-register">
+          <span>Sign Up</span>
+        </button>
+        <a href="#join-club" class="island-btn island-btn-yellow" id="btn-header-join">
+          <span class="mc-slot" data-mc="star"></span>
+          <span>$0.99 Join</span>
+        </a>
+      </div>
     </div>
   </header>
 
+  <!-- Hamburger Sidebar Drawer -->
+  <div class="sidebar-backdrop hidden" id="sidebar-backdrop" aria-hidden="true"></div>
+  <aside class="island-sidebar" id="island-sidebar" aria-label="Island navigation drawer" aria-hidden="true">
+    <div class="sidebar-header">
+      <span class="brand-name">KuroKiiro Menu</span>
+      <button type="button" class="modal-close" id="btn-close-sidebar" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="sidebar-user-card" id="sidebar-user-card"></div>
+    <nav class="sidebar-nav">
+      <button type="button" class="sidebar-link active" data-sidebar-tab="feed">
+        <span>📰</span>
+        <span>Story Feed</span>
+      </button>
+      <button type="button" class="sidebar-link" data-sidebar-tab="avatar">
+        <span>✨</span>
+        <span>Cute Avatar Studio</span>
+      </button>
+      <button type="button" class="sidebar-link" data-sidebar-tab="anime">
+        <span>📺</span>
+        <span>Anime List &amp; Notepad</span>
+      </button>
+      <button type="button" class="sidebar-link" data-sidebar-tab="friends">
+        <span>🤝</span>
+        <span>Find Friends</span>
+      </button>
+      <div class="sidebar-divider"></div>
+      <button type="button" class="sidebar-link" data-sidebar-section="originals">
+        <span>📖</span>
+        <span>Originals &amp; Reader</span>
+      </button>
+      <button type="button" class="sidebar-link" data-sidebar-section="join-club">
+        <span>⭐</span>
+        <span>Studio Club ($0.99)</span>
+      </button>
+    </nav>
+  </aside>
+
   <main id="top">
+    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <p class="eyebrow" id="hero-eyebrow">Revival Edition · AI-Assisted Studio</p>
-          <h1 id="hero-title">Culture Crash Comics Issue #16</h1>
-          <p class="hero-lead" id="hero-lead">
-            Continuing the legacy of Philippine comic storytelling from Issue #15—bringing back Pasig, Cat's Trail, One Day Isang Diwa, and Kubori Kikiam.
+        <div class="hero-copy">
+          <div class="island-badge">
+            <span class="mc-slot" data-mc="sparkles"></span>
+            <span>NEW EPISODES EVERY FRIDAY · MANGA, ANIME &amp; WEBTOON ISLAND</span>
+          </div>
+
+          <h1>Late-night manga, anime shorts &amp; cozy webtoons—without coin traps.</h1>
+
+          <p class="hero-lead">
+            Original vertical webtoons &amp; anime shorts. Join <strong>KuroKiiro Studio</strong> for <strong>$0.99</strong>—no coin traps.
           </p>
+
           <div class="hero-actions">
-            <a href="#series" class="btn btn-primary" id="hero-explore-btn">Browse Anthology</a>
-            <a href="#roadmap" class="btn btn-ghost" id="hero-roadmap-btn">View Production Pipeline</a>
+            <button type="button" class="island-btn island-btn-yellow island-btn-lg" id="hero-join-btn">
+              <span class="mc-slot" data-mc="wallet"></span>
+              <span>Join for $0.99 with Google Pay</span>
+            </button>
+            <a href="#reader" class="island-btn island-btn-ghost island-btn-lg" id="hero-read-btn">
+              <span class="mc-slot" data-mc="book"></span>
+              <span>Read Free Episode 1</span>
+            </a>
           </div>
 
-          <div class="issue-switcher">
-            <div class="switcher-tabs" role="tablist" aria-label="Select issue edition">
-              <button type="button" class="switcher-tab active" id="tab-issue-16" data-issue="16">Issue #16 Preview</button>
-              <button type="button" class="switcher-tab" id="tab-issue-15" data-issue="15">Issue #15 Archive</button>
-            </div>
-            <div class="issue-meta-grid">
-              <div class="meta-item">
-                <span>Format</span>
-                <strong id="meta-pages">48 Pages (Planned)</strong>
-              </div>
-              <div class="meta-item">
-                <span>Cover Price</span>
-                <strong id="meta-price">Php 100</strong>
-              </div>
-              <div class="meta-item">
-                <span>Status</span>
-                <strong id="meta-status">Cover Proof Ready</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <figure class="cover-frame">
-          <img
-            id="cover-artwork"
-            src="./assets/ccom_issue16_hero.jpg"
-            alt="Culture Crash Comics Issue #16 cover illustration"
-          />
-          <figcaption class="cover-caption">
-            <span>ISSUE 16 · PG13</span>
-            <span>CCCOM STUDIO PROOF</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="series">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Anthology Lineup</p>
-            <h2>Four Worlds, One Magazine</h2>
-          </div>
-          <p>Select a series to inspect its creators, color palette, Issue #15 cliffhanger, and Issue #16 direction.</p>
-        </div>
-
-        <div class="series-layout">
-          <div class="series-list" role="tablist" aria-label="Anthology series">
-            <button type="button" class="series-btn active" id="btn-series-pasig" data-series="pasig">
-              <span class="series-btn-title">Pasig</span>
-              <span class="series-btn-tag">CYBERPUNK</span>
-            </button>
-            <button type="button" class="series-btn" id="btn-series-cats" data-series="cats">
-              <span class="series-btn-title">Cat's Trail</span>
-              <span class="series-btn-tag">STEAMPUNK</span>
-            </button>
-            <button type="button" class="series-btn" id="btn-series-odid" data-series="odid">
-              <span class="series-btn-title">One Day, Isang Diwa</span>
-              <span class="series-btn-tag">FOLKLORE</span>
-            </button>
-            <button type="button" class="series-btn" id="btn-series-kikiam" data-series="kikiam">
-              <span class="series-btn-title">Kubori Kikiam</span>
-              <span class="series-btn-tag">4-KOMA</span>
-            </button>
-          </div>
-
-          <article class="series-detail" aria-live="polite">
-            <div class="series-detail-top">
+          <div class="hero-stats">
+            <div class="island-stat-pill">
+              <span class="mc-slot" data-mc="tv"></span>
               <div>
-                <h3 id="series-title">Pasig</h3>
-                <div class="series-creators" id="series-creators">Melvin Calingo (Taga-Ilog) · Flats: Jon Zamar</div>
-              </div>
-              <div class="palette-swatches" id="series-swatches" aria-label="Series color palette"></div>
-            </div>
-            <p id="series-premise"></p>
-            <div class="series-columns">
-              <div class="series-box">
-                <h4>Issue #15 Canon</h4>
-                <p id="series-i15"></p>
-              </div>
-              <div class="series-box">
-                <h4>Issue #16 Arc</h4>
-                <p id="series-i16"></p>
+                <strong>4 Original Series</strong>
+                <span>Weekly drops + anime reels</span>
               </div>
             </div>
-          </article>
+            <div class="island-stat-pill">
+              <span class="mc-slot" data-mc="coin"></span>
+              <div>
+                <strong>$0.99 All-Access</strong>
+                <span>Less than a vending snack</span>
+              </div>
+            </div>
+            <div class="island-stat-pill">
+              <span class="mc-slot" data-mc="shield"></span>
+              <div>
+                <strong>Zero Coin Math</strong>
+                <span>No locked cliffhangers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage island-card">
+          <div class="stage-top-bar">
+            <span class="stage-dot"></span>
+            <span class="stage-label">ISLAND STUDIO LOUNGE · LIVE MASCOT</span>
+            <button type="button" class="mood-cycle-btn" id="btn-cycle-mood" title="Boop mascot mood">
+              <span class="mc-slot" data-mc="heart"></span>
+              <span>Boop!</span>
+            </button>
+          </div>
+
+          <div class="kawaii-stage-scene" id="hero-kawaii-scene">
+            <div class="kawaii-orbit-planet" id="hero-planet-slot"></div>
+            <div class="kawaii-main-cat" id="hero-cat-slot"></div>
+            <div class="kawaii-side-ghost" id="hero-ghost-slot"></div>
+          </div>
+
+          <div class="island-dialogue" id="hero-dialogue">
+            <div class="dialogue-nameplate" id="hero-dialogue-name">Mochi · Studio Mascot</div>
+            <p id="hero-dialogue-text">
+              "Psst! Everything is dark-mode friendly and $0.99 unlocks all early chapters plus our rough anime storyboards!"
+            </p>
+            <span class="dialogue-tail" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="roadmap">
+    <!-- Originals & Interactive Vertical Reader -->
+    <section class="section" id="originals">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="eyebrow">Production Pipeline</p>
-            <h2>From Issue #15 to Issue #16</h2>
+            <div class="island-mini-tag">
+              <span class="mc-slot" data-mc="tv"></span>
+              <span>ORIGINAL SERIES &amp; ANIME SHORTS</span>
+            </div>
+            <h2>Four Worlds Built for Midnight Scrolling</h2>
           </div>
-          <p>Each phase follows a human-in-the-loop editorial gate before moving to interior production.</p>
+          <p>Pick a title below to inspect its art palette, anime short status, and jump straight into the vertical webtoon preview.</p>
         </div>
 
-        <div class="roadmap-grid">
-          <article class="phase-card active" id="phase-1">
-            <div class="phase-num">PHASE 01</div>
-            <h3>Canon Digitization</h3>
-            <p>Inspect Issue #15's 42-page structure, lore, and character continuity.</p>
-            <div class="phase-status">Status: Active</div>
-          </article>
-          <article class="phase-card" id="phase-2">
-            <div class="phase-num">PHASE 02</div>
-            <h3>Cover Verification</h3>
-            <p>Formulate Issue #16 cover concepts, masthead layout, and executive review.</p>
-            <div class="phase-status">Status: Proof Generated</div>
-          </article>
-          <article class="phase-card" id="phase-3">
-            <div class="phase-num">PHASE 03</div>
-            <h3>Scripting &amp; Panels</h3>
-            <p>Draft chapter scripts, storyboards, cel-shaded artwork, and SFX lettering.</p>
-            <div class="phase-status">Status: Queued</div>
-          </article>
-          <article class="phase-card" id="phase-4">
-            <div class="phase-num">PHASE 04</div>
-            <h3>Prepress &amp; Issue #16</h3>
-            <p>Compile interior spreads, editorial columns, and final print/web edition.</p>
-            <div class="phase-status">Status: Planned</div>
-          </article>
+        <div class="series-grid" id="series-selector-grid" role="tablist" aria-label="Original studio series"></div>
+
+        <div class="reader-showcase island-card" id="reader">
+          <div class="reader-meta-col">
+            <div class="reader-series-header">
+              <div>
+                <span class="reader-genre-pill" id="reader-genre-pill"></span>
+                <h3 id="reader-series-title">Neon Lantern Drifter</h3>
+                <p class="reader-schedule" id="reader-schedule"></p>
+              </div>
+              <div class="palette-swatches" id="reader-swatches" aria-label="Series palette"></div>
+            </div>
+
+            <p class="reader-synopsis" id="reader-synopsis"></p>
+
+            <div class="episode-switcher">
+              <button type="button" class="ep-tab active" id="ep-tab-1" data-ep="1">
+                <span class="mc-slot" data-mc="book"></span>
+                <span>Ep. 1 · Free Preview</span>
+              </button>
+              <button type="button" class="ep-tab" id="ep-tab-2" data-ep="2">
+                <span class="mc-slot" data-mc="star"></span>
+                <span id="ep-2-label">Ep. 2 · $0.99 Early Access</span>
+              </button>
+            </div>
+
+            <div class="reader-kawaii-note">
+              <div id="reader-kawaii-slot"></div>
+              <div>
+                <strong id="reader-note-title">Cozy Scroll Mode</strong>
+                <p id="reader-note-desc">Optimized for late-night reading with warm subtle-yellow highlights and zero eye strain.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="vertical-strip-frame" id="vertical-strip-frame" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Human-Friendly $0.99 Perks Section -->
+    <section class="section" id="perks">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="island-mini-tag">
+              <span class="mc-slot" data-mc="heart"></span>
+              <span>HUMAN-FRIENDLY MEMBERSHIP</span>
+            </div>
+            <h2>Join the Island for $0.99 — less than a vending machine snack</h2>
+          </div>
+          <p>Other platforms make you buy 470 "gold crystals" just to read two chapters. Here, it’s one tiny flat price in plain English.</p>
+        </div>
+
+        <div class="comparison-banner island-card">
+          <div class="comparison-side bad">
+            <span class="mc-slot" data-mc="close"></span>
+            <div>
+              <strong>Elsewhere: Coin Math &amp; Cliffhanger Traps</strong>
+              <span>"Buy 500 gems for $4.99, spend 35 per episode, and watch 2 ads first."</span>
+            </div>
+          </div>
+          <div class="comparison-arrow" aria-hidden="true">
+            <span class="mc-slot" data-mc="arrowRight"></span>
+          </div>
+          <div class="comparison-side good">
+            <span class="mc-slot" data-mc="check"></span>
+            <div>
+              <strong>KuroKiiro Club: Literally Just $0.99</strong>
+              <span>"One tap with Google Pay unlocks every chapter, early drop, and sketchbook."</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="perks-grid" id="perks-grid"></div>
+      </div>
+    </section>
+
+    <!-- $0.99 Membership Checkout with Google Pay -->
+    <section class="section" id="join-club">
+      <div class="container">
+        <div class="ticket-layout island-card">
+          <div class="ticket-left">
+            <div class="ticket-stamp">
+              <span class="mc-slot" data-mc="sparkles"></span>
+              <span>STUDIO CLUB PASS</span>
+            </div>
+            <h2>Everything unlocked for <span class="yellow-highlight">$0.99</span> / month</h2>
+            <p class="ticket-friendly-copy">
+              Your 99 cents goes straight to our indie artists, animators, and translators—keeping the studio ad-free and cozy. Cancel anytime in two taps.
+            </p>
+
+            <ul class="ticket-checklist">
+              <li><span class="mc-slot" data-mc="check"></span><span>Full access to all 4 manga &amp; webtoon series (plus 7-day early drops)</span></li>
+              <li><span class="mc-slot" data-mc="check"></span><span>Behind-the-scenes anime keyframes, rough sketches &amp; story polls</span></li>
+              <li><span class="mc-slot" data-mc="check"></span><span>Offline episode downloads + 4K black &amp; yellow phone wallpapers</span></li>
+              <li><span class="mc-slot" data-mc="check"></span><span>Custom Kawaii mascot badge next to your reader handle</span></li>
+            </ul>
+
+            <div class="checkout-account-box" id="checkout-account-box"></div>
+          </div>
+
+          <div class="ticket-divider" aria-hidden="true">
+            <span class="notch notch-top"></span>
+            <span class="dashed-line"></span>
+            <span class="notch notch-bottom"></span>
+          </div>
+
+          <div class="ticket-right" id="checkout-panel">
+            <div class="checkout-kawaii-top" id="checkout-kawaii-slot"></div>
+            <div class="price-tag">
+              <span class="currency">$</span>
+              <span class="amount">0.99</span>
+              <span class="period">/ month</span>
+            </div>
+            <p class="price-sub">Instant unlock · No hidden fees · Google Pay supported</p>
+
+            <div id="gpay-checkout-area">
+              <div id="gpay-button-container" class="gpay-button-wrap"></div>
+              <button type="button" class="gpay-official-btn" id="btn-gpay-fallback">
+                <span class="gpay-label">Pay $0.99 with</span>
+                <span class="gpay-mark">
+                  <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+                  <span class="gpay-word">Pay</span>
+                </span>
+              </button>
+              <p class="gpay-hint">
+                <span class="mc-slot" data-mc="shield"></span>
+                <span>Encrypted checkout via Google Pay (TEST mode enabled)</span>
+              </p>
+            </div>
+
+            <div id="member-active-card" class="member-active-card hidden">
+              <div class="active-badge">
+                <span class="mc-slot" data-mc="check"></span>
+                <span>CLUB MEMBERSHIP ACTIVE</span>
+              </div>
+              <p id="member-receipt-text">Welcome to the Island! Early access Episode 2 is now unlocked above.</p>
+              <a href="#reader" class="island-btn island-btn-yellow">
+                <span class="mc-slot" data-mc="book"></span>
+                <span>Jump to Early Access Reader</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Hub: Story Feed, Cute Avatar, Anime List & Notepad, Find Friends -->
+    <section id="community-hub" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="island-badge">
+            <span class="mc-slot" data-mc="sparkles"></span>
+            <span>COMMUNITY ISLAND HUB</span>
+          </div>
+          <h2>Your Cozy Anime &amp; Manga Hangout</h2>
+          <p>Customize your avatar, track anime &amp; notes, post stories, and follow friends.</p>
+        </div>
+
+        <div class="hub-tabs" role="tablist" aria-label="Community Hub Sections">
+          <button type="button" class="hub-tab active" data-hub-tab="feed" role="tab" aria-selected="true">
+            <span class="mc-slot" data-mc="chat"></span>
+            <span>Story Feed</span>
+          </button>
+          <button type="button" class="hub-tab" data-hub-tab="avatar" role="tab" aria-selected="false">
+            <span class="mc-slot" data-mc="sparkles"></span>
+            <span>Cute Avatar</span>
+          </button>
+          <button type="button" class="hub-tab" data-hub-tab="anime" role="tab" aria-selected="false">
+            <span class="mc-slot" data-mc="book"></span>
+            <span>Anime List &amp; Notepad</span>
+          </button>
+          <button type="button" class="hub-tab" data-hub-tab="friends" role="tab" aria-selected="false">
+            <span class="mc-slot" data-mc="user"></span>
+            <span>Find Friends</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Story Feed -->
+        <div class="hub-panel" id="hub-panel-feed">
+          <div class="hub-card composer-card">
+            <div class="composer-header">
+              <div id="composer-avatar-slot" class="mini-avatar-slot"></div>
+              <div>
+                <strong>What's on your mind?</strong>
+                <span class="muted-text" id="composer-user-hint">Sign in to post a story to the island feed</span>
+              </div>
+            </div>
+            <form id="story-post-form" class="composer-form">
+              <textarea id="story-post-input" rows="3" maxlength="500" placeholder="Share what you're watching, reading, or sketching tonight..."></textarea>
+              <div class="composer-controls">
+                <select id="story-post-mood" class="island-select">
+                  <option value="happy">Mood: Happy</option>
+                  <option value="excited">Mood: Excited</option>
+                  <option value="lovestruck">Mood: Lovestruck</option>
+                  <option value="blissful">Mood: Cozy</option>
+                  <option value="shocked">Mood: Shook</option>
+                </select>
+                <input type="text" id="story-post-tag" class="island-input" placeholder="Anime / Manga tag (optional)" maxlength="40" />
+                <button type="submit" class="island-btn island-btn-yellow">
+                  <span class="mc-slot" data-mc="sparkles"></span>
+                  <span>Post Story</span>
+                </button>
+              </div>
+              <div class="composer-extras-row">
+                <select id="story-post-sticker" class="island-select">
+                  <option value="">No Sticker</option>
+                  <option value="🌸 Sakura">🌸 Sakura</option>
+                  <option value="🍡 Mochi">🍡 Mochi</option>
+                  <option value="✨ Sparkle">✨ Sparkle</option>
+                  <option value="🧋 Boba">🧋 Boba</option>
+                  <option value="🎀 Ribbon">🎀 Ribbon</option>
+                </select>
+                <input type="url" id="story-post-image-url" class="island-input" placeholder="Image URL (optional)" style="flex:1;min-width:160px" />
+                <label class="island-btn island-btn-ghost" style="cursor:pointer">
+                  <span>📷 Upload</span>
+                  <input type="file" id="story-post-image-file" accept="image/*" hidden />
+                </label>
+              </div>
+            </form>
+          </div>
+
+          <div class="feed-filter-row">
+            <button type="button" class="feed-filter-btn active" data-feed-filter="all">All Island Posts</button>
+            <button type="button" class="feed-filter-btn" data-feed-filter="following">Following</button>
+            <button type="button" class="feed-filter-btn" data-feed-filter="bookmarks">Saved</button>
+          </div>
+
+          <div id="story-feed-list" class="story-feed-list"></div>
+        </div>
+
+        <!-- Tab 2: Cute Avatar Customizer -->
+        <div class="hub-panel hidden" id="hub-panel-avatar">
+          <div class="hub-card avatar-studio-grid">
+            <div class="avatar-preview-box">
+              <div id="avatar-live-preview" class="avatar-live-preview"></div>
+              <p class="muted-text">Live Kawaii Preview</p>
+            </div>
+            <div class="avatar-controls-box">
+              <div class="avatar-control-group">
+                <label>Character Base</label>
+                <select id="av-base" class="island-select">
+                  <option value="cat">Kawaii Cat</option>
+                  <option value="bunny">Mochi Bunny</option>
+                  <option value="bear">Cozy Bear</option>
+                  <option value="ghost">Island Ghost</option>
+                  <option value="planet">Starry Planet</option>
+                </select>
+              </div>
+              <div class="avatar-control-group">
+                <label>Eyes</label>
+                <select id="av-eyes" class="island-select">
+                  <option value="sparkle">Sparkle</option>
+                  <option value="blissful">Happy Arc</option>
+                  <option value="lovestruck">Heart Eyes</option>
+                  <option value="wink">Wink</option>
+                </select>
+              </div>
+              <div class="avatar-control-group">
+                <label>Mouth</label>
+                <select id="av-mouth" class="island-select">
+                  <option value="happy">Smile</option>
+                  <option value="cat">Cat (:3)</option>
+                  <option value="excited">Open Grin</option>
+                  <option value="shocked">Surprised (o)</option>
+                </select>
+              </div>
+              <div class="avatar-control-group">
+                <label>Accessory</label>
+                <select id="av-accessory" class="island-select">
+                  <option value="none">None</option>
+                  <option value="bow">Pastel Bow</option>
+                  <option value="star">Star Hairpin</option>
+                  <option value="glasses">Round Glasses</option>
+                  <option value="halo">Angel Halo</option>
+                </select>
+              </div>
+              <div class="avatar-control-group">
+                <label>Body Color</label>
+                <input type="color" id="av-body-color" value="#f3d36b" class="color-swatch-input" />
+              </div>
+              <div class="avatar-control-group">
+                <label>Backdrop Color</label>
+                <input type="color" id="av-bg-color" value="#fef3c7" class="color-swatch-input" />
+              </div>
+              <button type="button" id="btn-save-avatar" class="island-btn island-btn-yellow">
+                <span class="mc-slot" data-mc="check"></span>
+                <span>Save Cute Avatar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Anime List & Notepad -->
+        <div class="hub-panel hidden" id="hub-panel-anime">
+          <div class="anime-notepad-grid">
+            <div class="hub-card">
+              <h3>My Anime List</h3>
+              <form id="anime-add-form" class="anime-add-form">
+                <input type="text" id="anime-title-input" class="island-input" placeholder="Anime title (e.g., Frieren)" required />
+                <select id="anime-status-input" class="island-select">
+                  <option value="Watching">Watching</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Plan to Watch">Plan to Watch</option>
+                  <option value="Dropped">Dropped</option>
+                </select>
+                <input type="number" id="anime-eps-input" class="island-input" min="0" value="1" placeholder="Ep" title="Episodes watched" />
+                <input type="number" id="anime-total-input" class="island-input" min="1" value="12" placeholder="Total" title="Total episodes" />
+                <input type="number" id="anime-score-input" class="island-input" min="1" max="10" value="9" placeholder="Score" title="Score (1-10)" />
+                <button type="submit" class="island-btn island-btn-yellow">Add</button>
+              </form>
+              <div id="anime-list-container" class="anime-list-container"></div>
+            </div>
+
+            <div class="hub-card">
+              <div class="notepad-header">
+                <h3>Kawaii Notepad</h3>
+                <button type="button" id="btn-save-notepad" class="island-btn island-btn-secondary">
+                  <span class="mc-slot" data-mc="check"></span>
+                  <span>Save Notes</span>
+                </button>
+              </div>
+              <textarea id="kawaii-notepad" class="kawaii-notepad" rows="12" placeholder="Jot down episode theories, favorite quotes, or manga sketch ideas..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Find Friends -->
+        <div class="hub-panel hidden" id="hub-panel-friends">
+          <div class="hub-card">
+            <form id="friend-search-form" class="friend-search-form">
+              <input type="text" id="friend-search-input" class="island-input" placeholder="Search readers by handle or email..." />
+              <button type="submit" class="island-btn island-btn-yellow">Search</button>
+            </form>
+            <div id="friend-results-list" class="friend-results-list"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -171,10 +544,224 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Culture Crash Comics Studio · Archival Tribute &amp; Issue #16 Revival</span>
-      <span class="issn">ISSN 9 770115 593803 · PG13</span>
+      <div class="footer-brand">
+        <span class="mc-slot" data-mc="coffee"></span>
+        <span>KuroKiiro Studio · Independent Manga, Anime &amp; Webtoon Island</span>
+      </div>
+      <div class="footer-meta">
+        <span>$0.99 Studio Club · All-Access Manga &amp; Anime</span>
+      </div>
     </div>
   </footer>
+
+  <!-- Login / Registration Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card island-card">
+      <button type="button" class="modal-close" id="btn-close-auth" aria-label="Close authentication modal">
+        <span class="mc-slot" data-mc="close"></span>
+      </button>
+
+      <div class="auth-modal-header">
+        <div id="auth-kawaii-slot"></div>
+        <div>
+          <h2 id="auth-modal-title">Welcome to the Island</h2>
+          <p id="auth-modal-subtitle">Sign in or create your reader pass to save progress and link your $0.99 membership.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tab-login" data-auth-tab="login">Log In</button>
+        <button type="button" class="auth-tab" id="tab-register" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <div id="auth-alert" class="form-alert hidden" role="status"></div>
+
+      <div class="google-auth-wrap">
+        <button type="button" id="btn-google-login" class="island-btn island-btn-ghost island-btn-full google-signin-btn">
+          <span class="g-badge">G</span>
+          <span>Continue with Google</span>
+        </button>
+        <div class="auth-divider"><span>or use email</span></div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <label class="field">
+          <span>Email</span>
+          <div class="input-wrap">
+            <span class="mc-slot" data-mc="mail"></span>
+            <input type="email" id="login-email" name="email" placeholder="reader@kurokiiro.studio" required />
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <div class="input-wrap">
+            <span class="mc-slot" data-mc="lock"></span>
+            <input type="password" id="login-password" name="password" placeholder="At least 6 characters" required minlength="6" />
+          </div>
+        </label>
+
+        <div class="form-helper-row">
+          <button type="button" class="text-link-btn" id="btn-demo-fill">
+            <span class="mc-slot" data-mc="sparkles"></span>
+            <span>Fill Demo Reader Account</span>
+          </button>
+        </div>
+
+        <button type="submit" class="island-btn island-btn-yellow island-btn-full">
+          <span class="mc-slot" data-mc="user"></span>
+          <span>Log In to Studio</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden">
+        <label class="field">
+          <span>Reader Handle</span>
+          <div class="input-wrap">
+            <span class="mc-slot" data-mc="user"></span>
+            <input type="text" id="reg-handle" name="handle" placeholder="e.g., midnight_kitsune" required minlength="2" />
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <div class="input-wrap">
+            <span class="mc-slot" data-mc="mail"></span>
+            <input type="email" id="reg-email" name="email" placeholder="you@example.com" required />
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <div class="input-wrap">
+            <span class="mc-slot" data-mc="lock"></span>
+            <input type="password" id="reg-password" name="password" placeholder="Minimum 6 characters" required minlength="6" />
+          </div>
+        </label>
+
+        <div class="field">
+          <span>Pick Your Kawaii Mascot Avatar</span>
+          <div class="avatar-picker" id="avatar-picker"></div>
+        </div>
+
+        <label class="field">
+          <span>Favorite Genre</span>
+          <select id="reg-genre" name="favorite_genre" class="island-select">
+            <option value="Cyber-Noir">Cyber-Noir</option>
+            <option value="Cozy Slice-of-Life">Cozy Slice-of-Life</option>
+            <option value="Mythic Fantasy">Mythic Fantasy</option>
+            <option value="Supernatural Comedy">Supernatural Comedy</option>
+          </select>
+        </label>
+
+        <button type="submit" class="island-btn island-btn-yellow island-btn-full">
+          <span class="mc-slot" data-mc="sparkles"></span>
+          <span>Create Free Reader Pass</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Google Pay Sheet Modal (for sandboxed / local testing & instant confirmation) -->
+  <div class="modal-backdrop hidden" id="gpay-modal" role="dialog" aria-modal="true" aria-labelledby="gpay-modal-title">
+    <div class="gpay-sheet">
+      <div class="gpay-sheet-header">
+        <div class="gpay-sheet-brand">
+          <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+          <span class="gpay-sheet-word">Pay</span>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-gpay" aria-label="Close Google Pay sheet">
+          <span class="mc-slot" data-mc="close"></span>
+        </button>
+      </div>
+
+      <h3 id="gpay-modal-title" class="gpay-merchant">KuroKiiro Webtoon Studio</h3>
+      <p class="gpay-item-desc">Studio Club Monthly Pass · Full Library + Early Drops</p>
+
+      <div class="gpay-card-selector">
+        <label class="gpay-card-option selected">
+          <input type="radio" name="gpay-card" value="VISA:4242" checked />
+          <span class="card-badge visa">VISA</span>
+          <span class="card-digits">Visa •••• 4242 (Test Card)</span>
+        </label>
+        <label class="gpay-card-option">
+          <input type="radio" name="gpay-card" value="MASTERCARD:8888" />
+          <span class="card-badge mc">MC</span>
+          <span class="card-digits">Mastercard •••• 8888 (Test Card)</span>
+        </label>
+      </div>
+
+      <div class="gpay-total-row">
+        <span>Total due today</span>
+        <strong>$0.99 USD</strong>
+      </div>
+
+      <button type="button" class="gpay-confirm-btn" id="btn-confirm-gpay">
+        <span class="mc-slot" data-mc="shield"></span>
+        <span>Pay $0.99 Now</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Profile Settings Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="settings-modal-close" aria-label="Close settings">&times;</button>
+      <div class="modal-header">
+        <div>
+          <h2 id="settings-modal-title">Profile Settings</h2>
+          <p class="modal-sub">Manage your KuroKiiro Island identity &amp; preferences.</p>
+        </div>
+      </div>
+      <form id="settings-form" class="auth-form">
+        <label class="field">
+          <span>Reader Handle</span>
+          <input type="text" id="settings-handle" required minlength="2" maxlength="24" />
+        </label>
+        <label class="field">
+          <span>Bio</span>
+          <input type="text" id="settings-bio" placeholder="KuroKiiro Island reader &amp; anime fan ✨" maxlength="200" />
+        </label>
+        <label class="field">
+          <span>Favorite Genre</span>
+          <select id="settings-genre">
+            <option value="Cyber-Noir">Cyber-Noir</option>
+            <option value="Slice of Life">Slice of Life</option>
+            <option value="Shonen Action">Shonen Action</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="Romance">Romance</option>
+          </select>
+        </label>
+        <div class="field">
+          <span>Pastel Theme</span>
+          <div class="theme-picker-grid" id="settings-theme-picker">
+            <button type="button" class="theme-chip" data-theme-choice="sakura"><span class="theme-swatch" style="background:#ff9ebb"></span>Sakura Milk</button>
+            <button type="button" class="theme-chip" data-theme-choice="matcha"><span class="theme-swatch" style="background:#7ce0c8"></span>Mint Matcha</button>
+            <button type="button" class="theme-chip" data-theme-choice="lavender"><span class="theme-swatch" style="background:#b99aff"></span>Lavender</button>
+            <button type="button" class="theme-chip" data-theme-choice="peach"><span class="theme-swatch" style="background:#ffb08e"></span>Peach Cream</button>
+            <button type="button" class="theme-chip" data-theme-choice="midnight"><span class="theme-swatch" style="background:#1c2238"></span>Midnight</button>
+          </div>
+        </div>
+        <div class="settings-status-box" id="settings-membership-status"></div>
+        <button type="submit" class="island-btn island-btn-primary island-btn-full">
+          <span>Save Settings</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Public Profile Modal -->
+  <div class="modal-backdrop hidden" id="public-profile-modal" role="dialog" aria-modal="true" aria-labelledby="public-profile-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="public-profile-close" aria-label="Close profile">&times;</button>
+      <div id="public-profile-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
